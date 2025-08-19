@@ -5,6 +5,7 @@
   "description": "",
   "scripts": {
     "server": "node ./server/server.js",
+    "client": "vite",
     "start": "concurrently \"npm run server\" \"npm run client\"",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "build": "vite build",

@@ -6,11 +6,56 @@ import React from 'react'
 import { Modal } from '../components/Modal'
 import { truncateString } from '../utils'
 
+// function ConnectedButton() {
+//   const [modal, setModal] = React.useState(false)
+//   const wallet = useWallet()
+//   const ref = React.useRef<HTMLDivElement>(null!)
+//   const address = useWalletAddress()
+
+//   return (
+//     <>
+//       {modal && (
+//         <Modal onClose={() => setModal(false)}>
+//           <h1>
+//             {truncateString(address.toBase58(), 6, 3)}
+//           </h1>
+//           <GambaUi.Button onClick={() => wallet.disconnect()}>
+//             Disconnect
+//           </GambaUi.Button>
+//         </Modal>
+//       )}
+//       <div style={{ position: 'relative' }} ref={ref}>
+//         <GambaUi.Button
+//           onClick={() => setModal(true)}
+//         >
+//           <div style={{display: 'flex', gap: '.5em', alignItems: 'center'}}>
+//             <img src={wallet.wallet?.adapter.icon} height="20px" />
+//             {truncateString(address.toBase58(), 3)}
+//           </div>
+//         </GambaUi.Button>
+//       </div>
+//     </>
+//   )
+// }
+
 function ConnectedButton() {
-  const [modal, setModal] = React.useState(false)
-  const wallet = useWallet()
-  const ref = React.useRef<HTMLDivElement>(null!)
-  const address = useWalletAddress()
+  const [modal, setModal] = React.useState(false);
+  const wallet = useWallet();
+  const ref = React.useRef<HTMLDivElement>(null!);
+  const address = wallet.publicKey;  // Use wallet.publicKey here
+
+  React.useEffect(() => {
+    console.log("Wallet address updated:", address ? address.toBase58() : "none");
+  }, [address]);
+
+  if (!address) {
+    // Defensive fallback if no address
+    return (
+      <GambaUi.Button onClick={() => wallet.connect()}>
+        Connect Wallet
+      </GambaUi.Button>
+    );
+  }
 
   return (
     <>
@@ -28,14 +73,16 @@ function ConnectedButton() {
         <GambaUi.Button
           onClick={() => setModal(true)}
         >
-          <div style={{display: 'flex', gap: '.5em', alignItems: 'center'}}>
-            <img src={wallet.wallet?.adapter.icon} height="20px" />
+          <div style={{ display: 'flex', gap: '.5em', alignItems: 'center' }}>
+            {wallet.wallet?.adapter.icon && (
+              <img src={wallet.wallet.adapter.icon} height="20px" />
+            )}
             {truncateString(address.toBase58(), 3)}
           </div>
         </GambaUi.Button>
       </div>
     </>
-  )
+  );
 }
 
 export function UserButton() {
